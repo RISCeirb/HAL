@@ -1,0 +1,3 @@
+LIB = sys
+
+include ../Makefile

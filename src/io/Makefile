@@ -1,0 +1,3 @@
+LIB = io
+
+include ../Makefile

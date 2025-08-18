@@ -1,0 +1,12 @@
+*.a
+*.o
+*.elf
+*.hex
+*.lst
+
+lib/
+obj/
+elf/
+hex/
+lst/
+src/hw/
