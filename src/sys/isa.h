@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:17:43 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2025-08-19 09:21:39 am
+ * Last Modified: 2025-08-22 09:53:10 am
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -138,6 +138,13 @@ inline __attribute__ ((always_inline)) void __HAL_fence_mem() {
 inline __attribute__ ((always_inline)) void __HAL_fence_exec() {
   asm volatile (
     "fence.exec"
+    :::
+  );
+}
+
+inline __attribute__ ((always_inline)) void __HAL_fence_spec() {
+  asm volatile (
+    "fence.spec"
     :::
   );
 }
