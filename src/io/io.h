@@ -3,7 +3,7 @@
  * Created Date: 2022-01-13 12:53:57 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2025-08-13 06:20:19 pm
+ * Last Modified: 2025-08-21 05:27:43 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -21,6 +21,7 @@
 #include "scan7s.h"
 #include "uart.h"
 #include "d32.h"
+#include "dma.h"
 
 
 // ******************************
