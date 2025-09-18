@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:17:43 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2025-08-22 09:53:10 am
+ * Last Modified: 2025-09-18 03:48:37 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -149,12 +149,27 @@ inline __attribute__ ((always_inline)) void __HAL_fence_spec() {
   );
 }
 
-inline __attribute__ ((always_inline)) void __HAL_fence_hw(uint32_t hwflush) {
+inline __attribute__ ((always_inline)) void __HAL_fence_hw() {
   asm volatile (
-    "csrw hwflush, %[r1]\n"
-    "fence.hw\n"
+    "fence.hw"
+    :::
+  );
+}
+
+inline __attribute__ ((always_inline)) void __HAL_csrw_hwflush(uint32_t hwflush) {
+  asm volatile (
+    "csrw hwflush, %[r1]"
     :                     // output
     : [r1] "r" (hwflush)  // input
+    :                     // registers
+  );
+}
+
+inline __attribute__ ((always_inline)) void __HAL_csrw_hwencomp(uint32_t hwencomp) {
+  asm volatile (
+    "csrw hwencomp, %[r1]"
+    :                     // output
+    : [r1] "r" (hwencomp) // input
     :                     // registers
   );
 }
